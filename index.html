@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="./style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pen</title>
+  </head>
+  <body>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Almagek</title>
+    <style>
+        :root {
+            --red-alert: #dc3545;
+            --green-alert: #28a745;
+            --blue-alert: #007bff;
+            --bg-color: #f8f9fa;
+            --card-bg: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 15px;
+            direction: rtl;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            padding: 15px 0;
+            background: #343a40;
+            color: #fff;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 28px;
+            letter-spacing: 1px;
+        }
+
+        .section-card {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            margin-top: 0;
+            font-size: 18px;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 8px;
+            color: #333;
+        }
+
+        .form-group {
+            margin-bottom: 12px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        input, select, button {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 14px;
+        }
+
+        button {
+            background-color: #6c757d;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 8px;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        .badge-red {
+            border-right: 6px solid var(--red-alert);
+            background-color: #fff5f5;
+        }
+
+        .badge-green {
+            border-right: 6px solid var(--green-alert);
+            background-color: #f4faf5;
+        }
+
+        .badge-blue {
+            border-right: 6px solid var(--blue-alert);
+            background-color: #f0f7ff;
+        }
+
+        .person-card-item {
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        .person-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .delete-btn {
+            background-color: #ff4d4d;
+            color: white;
+            width: auto;
+            padding: 4px 8px;
+            margin: 0;
+            font-size: 12px;
+            border-radius: 4px;
+        }
+
+        .calc-box {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 12px;
+            padding-top: 10px;
+            border-top: 1px dashed #e0e0e0;
+        }
+
+        .calc-box input {
+            flex: 1 1 auto;
+            min-width: 0;
+            margin: 0;
+            height: 38px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            padding: 6px 10px;
+        }
+
+        .calc-box button {
+            flex: 0 0 auto;
+            width: auto;
+            margin: 0;
+            height: 38px;
+            padding: 0 14px;
+            font-size: 13px;
+            border-radius: 6px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            white-space: nowrap;
+        }
+
+        .budget-summary {
+            display: flex;
+            justify-content: space-between;
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .budget-card {
+            flex: 1;
+            padding: 10px;
+            margin: 0 4px;
+            border-radius: 6px;
+            color: white;
+        }
+
+        .bg-red { background-color: var(--red-alert); }
+        .bg-green { background-color: var(--green-alert); }
+        .bg-blue { background-color: var(--blue-alert); }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    
+    <!-- Header -->
+    <div class="header">
+        <h1>Almagek</h1>
+    </div>
+
+    <!-- قسم ميزانيتي الخاصة / المحفظة -->
+    <div class="section-card">
+        <h2 class="section-title">ميزانيتي الخاصة (المحفظة)</h2>
+        <div class="form-group">
+            <label>إضافة سيولة/رصيد كاش للمحفظة:</label>
+            <div class="calc-box" style="border-top: none; padding-top: 0; margin-top: 0;">
+                <input type="number" id="walletAddAmount" placeholder="المبلغ">
+                <button style="background-color: var(--blue-alert);" onclick="addWalletFunds()">شحن المحفظة (+)</button>
+            </div>
+        </div>
+        <div class="budget-summary">
+            <div class="budget-card bg-red">
+                <div>إجمالي الديون عليا</div>
+                <strong id="total-debts">0</strong>
+            </div>
+            <div class="budget-card bg-green">
+                <div>إجمالي ديون ليا</div>
+                <strong id="total-credits">0</strong>
+            </div>
+            <div class="budget-card bg-blue">
+                <div>رصيد المحفظة</div>
+                <strong id="total-balance">0</strong>
+            </div>
+        </div>
+    </div>
+
+    <!-- قسم إضافة شخص ودين/أقساط -->
+    <div class="section-card">
+        <h2 class="section-title">إضافة شخص وتحديد الدين الأقساط</h2>
+        
+        <div class="form-group">
+            <label>اسم صاحب الدين / الشخص:</label>
+            <input type="text" id="personName" placeholder="أدخل الاسم">
+        </div>
+
+        <div class="form-group">
+            <label>نوع التنبيه والتتبع:</label>
+            <select id="debtType">
+                <option value="red">دين عليّ (تنبيه أحمر)</option>
+                <option value="green">دين لي / حق (تنبيه أخضر)</option>
+                <option value="blue">حساب شخصي / جمعية (تنبيه أزرق)</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>إجمالي المبلغ (تراكمي):</label>
+            <input type="number" id="totalAmount" placeholder="المبلغ الإجمالي">
+        </div>
+
+        <div class="form-group">
+            <label>عدد الأقساط:</label>
+            <input type="number" id="installmentsCount" placeholder="كم قسط؟" value="1">
+        </div>
+
+        <div class="form-group">
+            <label>سعر القسط الواحد (تلقائي):</label>
+            <input type="number" id="installmentValue" placeholder="قيمة القسط" readonly>
+        </div>
+
+        <button onclick="addPerson()">إضافة الشخص</button>
+    </div>
+
+    <!-- قائمة الأشخاص المضافين -->
+    <div class="section-card">
+        <h2 class="section-title">قائمة الديون والأشخاص</h2>
+        <div id="peopleList">
+            <!-- كروت الأشخاص بتنزل هنا -->
+        </div>
+    </div>
+
+</div>
+
+<script>
+    let people = [];
+    let walletFunds = 0;
+
+    document.getElementById('totalAmount').addEventListener('input', calculateInstallment);
+    document.getElementById('installmentsCount').addEventListener('input', calculateInstallment);
+
+    function calculateInstallment() {
+        const total = parseFloat(document.getElementById('totalAmount').value) || 0;
+        const count = parseInt(document.getElementById('installmentsCount').value) || 1;
+        document.getElementById('installmentValue').value = count > 0 ? (total / count).toFixed(2) : 0;
+    }
+
+    function addWalletFunds() {
+        const val = parseFloat(document.getElementById('walletAddAmount').value) || 0;
+        if (val <= 0) {
+            alert('أدخل مبلغ صحيح للشحن');
+            return;
+        }
+        walletFunds += val;
+        document.getElementById('walletAddAmount').value = '';
+        updateUI();
+    }
+
+    function addPerson() {
+        const name = document.getElementById('personName').value;
+        const type = document.getElementById('debtType').value;
+        const total = parseFloat(document.getElementById('totalAmount').value) || 0;
+        const count = parseInt(document.getElementById('installmentsCount').value) || 1;
+
+        if (!name || total <= 0) {
+            alert('يرجى كتابة الاسم والمبلغ بشكل صحيح');
+            return;
+        }
+
+        const instValue = (total / count);
+
+        const person = {
+            id: Date.now(),
+            name: name,
+            type: type,
+            total: total,
+            remaining: total,
+            count: count,
+            remainingCount: count,
+            instValue: instValue
+        };
+
+        people.push(person);
+        updateUI();
+
+        document.getElementById('personName').value = '';
+        document.getElementById('totalAmount').value = '';
+        document.getElementById('installmentsCount').value = '1';
+        document.getElementById('installmentValue').value = '';
+    }
+
+    function removePerson(id) {
+        people = people.filter(p => p.id !== id);
+        updateUI();
+    }
+
+    function updateTransaction(id, action) {
+        const person = people.find(p => p.id === id);
+        const inputEl = document.getElementById(`input-${id}`);
+        const amount = parseFloat(inputEl.value) || 0;
+
+        if (amount <= 0) {
+            alert('أدخل مبلغ صحيح');
+            return;
+        }
+
+        if (action === 'deposit') {
+            person.remaining = Math.max(0, person.remaining - amount);
+            
+            // خصم القسط التلقائي وحساب المتبقي من عدد الأقساط
+            if (person.instValue > 0) {
+                person.remainingCount = Math.ceil(person.remaining / person.instValue);
+            }
+
+            // تحديث المحفظة تلقائياً بناءً على نوع الحساب
+            if (person.type === 'red') {
+                walletFunds -= amount; // سداد دين ينقص المحفظة
+            } else {
+                walletFunds += amount; // تحصيل حق أو جمعية يزيد المحفظة
+            }
+
+        } else if (action === 'withdraw') {
+            person.remaining += amount;
+            
+            if (person.instValue > 0) {
+                person.remainingCount = Math.ceil(person.remaining / person.instValue);
+            }
+
+            if (person.type === 'red') {
+                walletFunds += amount;
+            } else {
+                walletFunds -= amount;
+            }
+        }
+
+        inputEl.value = '';
+        updateUI();
+    }
+
+    function updateUI() {
+        const list = document.getElementById('peopleList');
+        list.innerHTML = '';
+
+        let totalDebts = 0;
+        let totalCredits = 0;
+
+        people.forEach(p => {
+            if (p.type === 'red') totalDebts += p.remaining;
+            if (p.type === 'green') totalCredits += p.remaining;
+
+            const card = document.createElement('div');
+            card.className = `person-card-item badge-${p.type}`;
+            card.innerHTML = `
+                <div class="person-header">
+                    <strong>${p.name}</strong>
+                    <button class="delete-btn" onclick="removePerson(${p.id})">إزالة</button>
+                </div>
+                <div>
+                    <small>إجمالي الدين: ${p.total} | المتبقي: <strong>${p.remaining.toFixed(2)}</strong></small><br>
+                    <small>الأقساط المتبقية: <strong>${p.remainingCount}</strong> من أصل ${p.count} (قيمة القسط: ${p.instValue.toFixed(2)})</small>
+                </div>
+                <div class="calc-box">
+                    <input type="number" id="input-${p.id}" placeholder="المبلغ">
+                    <button style="background-color: var(--green-alert);" onclick="updateTransaction(${p.id}, 'deposit')">إيداع (-خصم)</button>
+                    <button style="background-color: var(--red-alert);" onclick="updateTransaction(${p.id}, 'withdraw')">سحب (+زيادة)</button>
+                </div>
+            `;
+            list.appendChild(card);
+        });
+
+        document.getElementById('total-debts').innerText = totalDebts.toFixed(2);
+        document.getElementById('total-credits').innerText = totalCredits.toFixed(2);
+        document.getElementById('total-balance').innerText = walletFunds.toFixed(2);
+    }
+</script>
+
+</body>
+</html>
